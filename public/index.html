@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serralharia · AA Alternativa</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#00893B">
+<link rel="icon" href="icon.svg">
+<script src="chart.umd.js"></script>
+<style>
+:root{--g:#00893B;--g2:#7AB42B;--bg:#f3f6f3;--bd:#dfe7e1;--mu:#5a6b60;--tx:#1c2a21;--amb:#e0a030;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+.app{display:flex;flex-wrap:wrap;min-height:100vh}
+#side{flex:0 0 250px;background:#fff;border-right:1px solid var(--bd);padding:22px 14px;display:flex;flex-direction:column;gap:22px}
+#side img.logo{width:170px;height:auto;display:block;margin:0 6px}
+.mh{padding:0 14px 6px;font-size:11px;font-weight:700;color:var(--mu);letter-spacing:.08em}
+#side a{display:block;padding:12px 14px;border-radius:8px;font-size:15px;text-decoration:none;color:var(--tx);font-weight:500}
+#side a.on{background:#e3f2e9;color:var(--g);font-weight:700}
+.foot{margin-top:auto;font-size:12px;color:var(--mu);padding:0 14px}
+.main{flex:999 1 560px;min-width:0}
+#view{padding:24px 32px 60px;display:flex;flex-direction:column;gap:18px;max-width:1280px}
+.top{display:none}
+h1{margin:0;font-size:26px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px}
+.card>h3,.ct{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mu);letter-spacing:.04em;text-transform:uppercase}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;border:1px solid var(--g);border-radius:8px;overflow:hidden}
+.seg button,.seg a{border:0;background:#fff;color:var(--g);padding:10px 18px;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+.seg .on{background:var(--g);color:#fff}
+input,select,textarea{font:inherit;font-size:15px;padding:0 12px;height:44px;border:1px solid var(--bd);border-radius:8px;width:100%;background:#fff;color:var(--tx)}
+textarea{height:auto;min-height:64px;padding:10px 12px}
+.bar input{width:auto}
+label{font-size:12px;color:var(--mu);margin:10px 0 4px;display:block}
+.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:11px 18px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.sec{background:#fff;color:var(--g);border:1px solid var(--g)}.btn.red{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btn.sm{padding:8px 14px;font-size:14px}.btn.full{display:block;width:100%}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px}.kpi b{display:block;font-size:30px;color:var(--g)}.kpi span{font-size:13px;color:var(--mu)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ch{position:relative;height:250px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #eef3ef;vertical-align:middle}th{color:var(--mu);font-size:12px;font-weight:500;border-bottom:1px solid var(--bd)}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.p-ok{background:#e1f3e8;color:var(--g)}.p-wip{background:#fdf0d5;color:#8a5200}.p-off{background:#eef3ef;color:var(--mu)}.p-red{background:#fde4e1;color:var(--red)}
+.item{border:1px solid var(--bd);border-radius:10px;padding:12px;background:#fafcfa;margin-bottom:10px;position:relative}
+.item.ped{border-color:var(--amb);background:#fffaf0}
+.item .x{position:absolute;right:10px;top:6px;background:none;border:0;color:var(--red);font-size:22px;cursor:pointer}
+.item h4{margin:0;font-size:13px;color:var(--g)}.item.ped h4{color:#8a5200}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.r3{display:grid;grid-template-columns:1.2fr 1.1fr .7fr;gap:8px}.r3 select,.r3 input{padding:0 8px}
+.pills{display:flex;gap:8px}.pills span{flex:1;text-align:center;padding:12px 0;border-radius:8px;font-size:14px;font-weight:600;border:1px solid var(--bd);color:var(--mu);background:#fff;cursor:pointer}
+.pills span.on{color:#fff;border-color:transparent}.pills span.on[data-v=Concluído],.pills span.on[data-v=Normal]{background:var(--g)}.pills span.on[data-v=Andamento]{background:var(--amb);color:var(--tx)}.pills span.on[data-v=Urgente]{background:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:10px 14px;border-radius:20px;font-size:14px;font-weight:600;border:1px solid var(--bd);background:#fff;color:var(--mu);cursor:pointer;user-select:none}.chips span.on{background:var(--g);color:#fff;border-color:var(--g)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--g)}
+.stt{font-size:13px;font-weight:700;color:var(--mu);letter-spacing:.04em;margin:14px 0 4px}
+.cb{position:relative}.cb input{padding-right:34px}.cb:after{content:"";position:absolute;right:13px;top:18px;width:7px;height:7px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);pointer-events:none}
+.cbl{display:none;position:absolute;left:0;right:0;top:46px;background:#fff;border:1px solid var(--bd);border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.14);z-index:20;max-height:240px;overflow:auto}
+.cbl div{padding:12px 14px;font-size:15px;border-bottom:1px solid #eef3ef;cursor:pointer}.cbl div small{color:#8a9a90}.cbl .new{color:var(--g);font-weight:600}
+.unit{position:absolute;right:12px;top:12px;font-size:13px;font-weight:700;color:var(--mu)}
+.ph{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.th{width:96px;height:96px;border-radius:8px;position:relative;flex:none;background:#ccd5cf center/cover}
+.th .tg{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;cursor:pointer}
+.tg.ro{pointer-events:none}
+.th .rm{position:absolute;right:4px;top:0;color:#fff;font-size:20px;cursor:pointer;text-shadow:0 0 3px #000}
+.addph{width:96px;height:96px;border-radius:8px;border:1.5px dashed var(--g);color:var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;flex:none;background:#fff;cursor:pointer}
+.strip{display:flex;gap:12px;overflow-x:auto}.strip .th{width:150px;height:110px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:60;display:flex;align-items:center;justify-content:center}.lb img{max-width:96vw;max-height:92vh}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1c2a21;color:#fff;padding:12px 20px;border-radius:10px;z-index:70;font-size:14px}
+.alert{background:#fdf0d5;color:#8a5200;border-radius:10px;padding:12px 16px;font-size:14px}
+.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.empty{color:var(--mu);text-align:center;padding:26px}
+.cadwrap{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}.cadwrap>.l{flex:2 1 440px;min-width:0}.cadwrap>.r{flex:1 1 280px;min-width:0}
+.tip{font-size:14px;line-height:1.5}
+@media(max-width:820px){
+ #side{position:fixed;left:0;top:0;bottom:0;width:290px;z-index:50;transform:translateX(-100%);transition:transform .2s;overflow:auto}
+ #side.open{transform:none}.scrim{display:none;position:fixed;inset:0;background:rgba(20,30,24,.45);z-index:40}.scrim.open{display:block}
+ .top{display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid var(--bd);padding:10px 14px;position:sticky;top:0;z-index:30}
+ .top button{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px;display:flex}.top img{height:34px;width:auto}
+ #view{padding:16px 14px 60px}h1{font-size:20px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}
+ .seg button,.seg a{padding:10px 12px}
+}
+</style></head><body>
+<div class="app">
+ <aside id="side"><img class="logo" src="logo.png" alt="Grupo AA Alternativa">
+  <nav id="nav"></nav><div class="foot">Relatório diário de produção<br>Setor de Serralharia</div></aside>
+ <div class="scrim" id="scrim"></div>
+ <div class="main">
+  <div class="top"><button id="burg" aria-label="Abrir menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c2a21" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><img src="logo.png" alt="AA Alternativa"></div>
+  <div id="view"></div>
+ </div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let PIN=localStorage.getItem('pin')||'';
+async function api(url,opt={}){
+  const r=await fetch(url,{...opt,headers:{'Content-Type':'application/json','x-pin':PIN}});
+  if(r.status===401){PIN=prompt('PIN de acesso:')||'';localStorage.setItem('pin',PIN);return api(url,opt)}
+  const j=await r.json();if(!r.ok)throw new Error(j.error||'Erro');return j;
+}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const fromIso=s=>new Date(s+'T12:00:00'),br=s=>s?s.split('-').reverse().join('/'):'';
+const DIAS=['dom','seg','ter','qua','qui','sex','sáb'],MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const photo=id=>`/photos/${id}?pin=${encodeURIComponent(PIN)}`;
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2600)}
+function lightbox(src){const d=document.createElement('div');d.className='lb';d.innerHTML=`<img src="${src}">`;d.onclick=()=>d.remove();document.body.append(d)}
+const TIPOS=['Construção','Reparo','Solda','Pintura','Instalação','Manutenção','Outro'];
+
+// ---------- menu ----------
+const NAV=[['#/painel','Painel'],['#/novo','Novo relatório'],['#/relatorios','Relatórios'],['#/pedidos','Pedidos de equipamentos']];
+const CADN=[['funcionarios','Funcionários'],['materiais','Peças e materiais'],['equipamentos','Equipamentos'],['veiculos','Veículos e caçambas']];
+function drawNav(){const h=location.hash||'#/painel';
+  $('#nav').innerHTML=`<div class="mh">MENU</div>`+NAV.map(([a,n])=>`<a href="${a}" class="${h.startsWith(a)?'on':''}">${n}</a>`).join('')+`<div class="mh" style="padding-top:18px">CADASTROS</div>`+CADN.map(([k,n])=>`<a href="#/cad/${k}" class="${h==='#/cad/'+k?'on':''}">${n}</a>`).join('');
+  closeMenu()}
+const closeMenu=()=>{$('#side').classList.remove('open');$('#scrim').classList.remove('open')};
+$('#burg').onclick=()=>{$('#side').classList.add('open');$('#scrim').classList.add('open')};$('#scrim').onclick=closeMenu;
+
+// ---------- cadastros em cache ----------
+const CAD={funcionarios:[],materiais:[],equipamentos:[],veiculos:[]};
+async function loadCad(){await Promise.all(Object.keys(CAD).map(async k=>CAD[k]=await api('/api/cad/'+k)))}
+const act=k=>CAD[k].filter(x=>x.ativo&&x.situacao!=='Inativo');
+
+// ---------- combo (lista com busca + cadastrar novo) ----------
+const COMBO={
+ func:q=>act('funcionarios').map(x=>({v:x.nome,l:x.nome,s:x.funcao})),
+ veic:q=>act('veiculos').map(x=>({v:x.prefixo,l:x.prefixo,s:x.tipo})),
+ mat:q=>act('materiais').map(x=>({v:x.nome,l:x.nome,s:x.unidade,u:x.unidade})),
+ tipo:q=>TIPOS.map(x=>({v:x,l:x})),
+ para:q=>COMBO.veic(q),
+ pitem:q=>[...act('equipamentos').map(x=>({v:x.nome,l:x.nome,s:'equipamento'})),...act('materiais').map(x=>({v:x.nome,l:x.nome,s:'material'}))],
+};
+const CREATE={
+ func:async t=>{const f=prompt('Função de '+t+' (Encarregado, Serralheiro, Soldador, Ajudante)','Serralheiro');if(f===null)return;await api('/api/cad/funcionarios',{method:'POST',body:JSON.stringify({nome:t,funcao:f})})},
+ veic:async t=>{const f=prompt('Tipo de '+t+' (Caminhão ou Caçamba)',/^cac/i.test(t)?'Caçamba':'Caminhão');if(f===null)return;await api('/api/cad/veiculos',{method:'POST',body:JSON.stringify({prefixo:t.toUpperCase(),tipo:f})})},
+ mat:async t=>{const u=prompt('Unidade de '+t+' (kg, un, m, L)','un');if(u===null)return;await api('/api/cad/materiais',{method:'POST',body:JSON.stringify({nome:t,unidade:u})})},
+};
+const cb=(k,val='',ph='')=>`<div class="cb" data-k="${k}"><input autocomplete="off" value="${esc(val)}" placeholder="${esc(ph)}"><div class="cbl"></div></div>`;
+function cbOpen(inp){
+  const w=inp.closest('.cb'),k=w.dataset.k,list=$('.cbl',w),q=inp.value.trim().toLowerCase();
+  const opts=COMBO[k](q).filter(o=>!q||o.l.toLowerCase().includes(q)).slice(0,30);
+  let h=opts.map((o,i)=>`<div data-i="${i}">${esc(o.l)}${o.s?` <small>· ${esc(o.s)}</small>`:''}</div>`).join('');
+  const exact=opts.some(o=>o.l.toLowerCase()===q);
+  if(q&&CREATE[k]&&!exact)h+=`<div class="new" data-new="1">+ Cadastrar “${esc(inp.value.trim())}”</div>`;
+  list.innerHTML=h;list.style.display=h?'block':'none';list._o=opts;
+}
+document.addEventListener('focusin',e=>{if(e.target.matches('.cb input'))cbOpen(e.target)});
+document.addEventListener('input',e=>{if(e.target.matches('.cb input'))cbOpen(e.target)});
+document.addEventListener('mousedown',async e=>{
+  const it=e.target.closest('.cbl div');
+  if(!it){$$('.cbl').forEach(l=>l.style.display='none');return}
+  e.preventDefault();const w=it.closest('.cb'),inp=$('input',w),l=$('.cbl',w),k=w.dataset.k;
+  if(it.dataset.new){const t=inp.value.trim();try{await CREATE[k](t);await loadCad();inp.value=k==='veic'?t.toUpperCase():t;
+    const o=COMBO[k]().find(x=>x.v.toLowerCase()===inp.value.toLowerCase());inp.dispatchEvent(new CustomEvent('pick',{bubbles:true,detail:o||{v:inp.value}}));toast('Cadastrado')}catch(err){toast(err.message)}}
+  else{const o=l._o[+it.dataset.i];inp.value=o.v;inp.dispatchEvent(new CustomEvent('pick',{bubbles:true,detail:o}))}
+  l.style.display='none';
+});
+document.addEventListener('pick',e=>{const r=e.target.closest('.mat');if(r&&e.target.closest('.cb').dataset.k==='mat'&&e.detail.u){r.dataset.u=e.detail.u;$('.unit',r).textContent=e.detail.u}});
+
+// ---------- fotos ----------
+async function shrink(file,max=1280){const b=await createImageBitmap(file),k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+async function uploadFile(f){const d=await shrink(f);return (await api('/api/photos',{method:'POST',body:JSON.stringify({data:d})})).id}
+const thumb=(id,tag)=>`<div class="th" data-id="${id}" data-tag="${tag}" style="background-image:url('${photo(id)}')"><span class="tg">${tag}</span><span class="rm">×</span></div>`;
+const addph=(t='Tirar foto')=>`<label class="addph" style="margin:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${t}<input type="file" accept="image/*" capture="environment" multiple hidden></label>`;
+document.addEventListener('change',async e=>{
+  if(!e.target.matches('.addph input'))return;
+  const box=e.target.closest('.ph'),lab=e.target.closest('.addph'),single=box.dataset.single;
+  for(const f of e.target.files){
+    try{lab.style.opacity=.5;const id=await uploadFile(f);
+      const n=$$('.th',box).length;const h=thumb(id,single?'Foto':(n===0?'Antes':'Depois'));
+      if(single){$$('.th',box).forEach(x=>x.remove())}
+      lab.insertAdjacentHTML('beforebegin',h)}catch(err){toast('Falha na foto: '+err.message)}
+    lab.style.opacity=1}
+  e.target.value='';
+});
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.matches('.th .rm'))t.parentNode.remove();
+  else if(t.matches('.th .tg')&&!t.closest('[data-single]')){const th=t.parentNode;th.dataset.tag=th.dataset.tag==='Antes'?'Depois':'Antes';t.textContent=th.dataset.tag}
+  else if(t.matches('.th')&&!t.closest('#view form .ph[data-single]')){lightbox(t.dataset.id?photo(t.dataset.id):'')}
+  else if(t.matches('.pills span')){$$('span',t.parentNode).forEach(x=>x.classList.toggle('on',x===t))}
+  else if(t.matches('.chips span'))t.classList.toggle('on');
+});
+
+// ---------- roteador ----------
+let editId=null;
+const V=$('#view');
+async function route(){
+  const h=location.hash||'#/painel';drawNav();window.scrollTo(0,0);
+  try{
+    if(h.startsWith('#/painel'))await painel();
+    else if(h.startsWith('#/novo'))await form(h.split('/')[2]);
+    else if(h.startsWith('#/relatorios'))await lista();
+    else if(h.startsWith('#/pedidos'))await pedidos();
+    else if(h.startsWith('#/cad/'))await cad(h.split('/')[2]);
+    else location.hash='#/painel';
+  }catch(e){V.innerHTML=`<div class="card empty">${esc(e.message)}</div>`}
+}
+window.addEventListener('hashchange',route);
+
+// ---------- painel ----------
+let grp='day',ref=iso(new Date());const charts={};
+function range(){const d=fromIso(ref);
+  if(grp==='day')return[ref,ref];
+  if(grp==='week'){const s=new Date(d);s.setDate(d.getDate()-((d.getDay()+6)%7));const e=new Date(s);e.setDate(s.getDate()+6);return[iso(s),iso(e)]}
+  return[iso(new Date(d.getFullYear(),d.getMonth(),1)),iso(new Date(d.getFullYear(),d.getMonth()+1,0))]}
+function labelOf(p){if(grp==='month'){const[y,m]=p.split('-');return MESES[+m-1]+'/'+y.slice(2)}const d=fromIso(p);return(grp==='day'?DIAS[d.getDay()]+' ':'sem ')+p.slice(8)+'/'+p.slice(5,7)}
+function draw(id,cfg){charts[id]?.destroy();charts[id]=new Chart(document.getElementById(id),cfg)}
+async function painel(){
+  V.innerHTML=`<h1>Painel de produção</h1>
+  <div class="bar"><div class="seg" id="grp"><button data-g="day">Dia</button><button data-g="week">Semana</button><button data-g="month">Mês</button></div>
+  <button class="btn sec" id="prev">‹</button><input type="date" id="ref"><button class="btn sec" id="next">›</button><button class="btn sec" id="hoje">Hoje</button><span id="rng" style="color:var(--mu);font-size:13px"></span></div>
+  <div id="manu"></div><div class="kpis" id="kpis"></div>
+  <div class="card"><h3 id="serT"></h3><div class="ch"><canvas id="cS"></canvas></div></div>
+  <div class="grid2"><div class="card"><h3>Produção por serralheiro</h3><div class="ch"><canvas id="cP"></canvas></div></div>
+   <div class="card"><h3>Tipo de atividade</h3><div class="ch"><canvas id="cT"></canvas></div></div>
+   <div class="card"><h3>Veículos / caçambas mais atendidos</h3><div class="ch"><canvas id="cV"></canvas></div></div>
+   <div class="card"><h3>Materiais e reposição</h3><div id="mat"></div></div></div>
+  <div class="card"><h3 id="pedT">Pedidos de equipamentos / materiais</h3><div id="ped"></div></div>
+  <div class="card"><h3>Fotos recentes de reparos</h3><div id="fotos"></div></div>
+  <div class="card"><h3>Serviços em andamento (pendentes)</h3><div id="pend"></div></div>`;
+  $('#ref').value=ref;
+  const setG=()=>$$('#grp button').forEach(b=>b.classList.toggle('on',b.dataset.g===grp));setG();
+  $$('#grp button').forEach(b=>b.onclick=()=>{grp=b.dataset.g;setG();load()});
+  $('#ref').onchange=e=>{ref=e.target.value||ref;load()};$('#hoje').onclick=()=>{ref=iso(new Date());$('#ref').value=ref;load()};
+  const shift=n=>{const d=fromIso(ref);if(grp==='day')d.setDate(d.getDate()+n);else if(grp==='week')d.setDate(d.getDate()+7*n);else d.setMonth(d.getMonth()+n);ref=iso(d);$('#ref').value=ref;load()};
+  $('#prev').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);
+  await load();
+}
+async function load(){
+  const[a,b]=range(),d=fromIso(ref);$('#rng').textContent=a===b?br(a):br(a)+' – '+br(b);
+  let sf,st;
+  if(grp==='day'){sf=iso(new Date(d.getFullYear(),d.getMonth(),1));st=iso(new Date(d.getFullYear(),d.getMonth()+1,0))}
+  else if(grp==='week'){const x=fromIso(a);x.setDate(x.getDate()-49);sf=iso(x);st=b}
+  else{sf=iso(new Date(d.getFullYear(),d.getMonth()-11,1));st=b}
+  $('#serT').textContent={day:'Serviços por dia (mês do período)',week:'Serviços por semana (últimas 8)',month:'Serviços por mês (últimos 12)'}[grp];
+  const[cur,ser]=await Promise.all([api(`/api/stats?from=${a}&to=${b}&group=${grp}`),api(`/api/stats?from=${sf}&to=${st}&group=${grp}`)]);
+  const t=cur.totals,pct=t.servicos?Math.round(100*t.concluidos/t.servicos):0;
+  $('#manu').innerHTML=cur.manutencao.length?`<div class="alert">Em manutenção: <b>${cur.manutencao.map(m=>esc(m.nome)+(m.patrimonio?' ('+esc(m.patrimonio)+')':'')).join(', ')}</b></div>`:'';
+  $('#kpis').innerHTML=[[t.servicos,'serviços'],[t.concluidos,'concluídos'],[t.andamento,'em andamento'],[pct+'%','taxa de conclusão'],[cur.relatorios,'relatórios'],[t.pessoas,'serralheiros'],[t.veiculos,'veículos / caçambas'],[t.dias?(t.servicos/t.dias).toFixed(1).replace('.',','):'0','serviços por dia']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  const S=ser.series,base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}};
+  draw('cS',{type:'bar',data:{labels:S.map(x=>labelOf(x.periodo)),datasets:[{label:'Concluídos',data:S.map(x=>x.concluidos),backgroundColor:'#00893B',stack:'a'},{label:'Em andamento',data:S.map(x=>x.andamento),backgroundColor:'#e0a030',stack:'a'}]},options:{...base,plugins:{legend:{display:true,position:'bottom'}},scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,ticks:{precision:0}}}}});
+  draw('cP',{type:'bar',data:{labels:cur.serralheiros.map(x=>`${x.nome} · ${x.servicos ? Math.round(100*x.concluidos/x.servicos):0}%`),datasets:[{data:cur.serralheiros.map(x=>x.servicos),backgroundColor:'#00893B'}]},options:{...base,indexAxis:'y',scales:{x:{beginAtZero:true,ticks:{precision:0}}}}});
+  draw('cT',{type:'doughnut',data:{labels:cur.tipos.map(x=>x.nome),datasets:[{data:cur.tipos.map(x=>x.servicos),backgroundColor:['#00893B','#7AB42B','#e0a030','#2f6f8f','#8d6bb0','#b5543c','#999']}]},options:{...base,plugins:{legend:{display:true,position:'right'}}}});
+  draw('cV',{type:'bar',data:{labels:cur.veiculos.map(x=>x.nome),datasets:[{data:cur.veiculos.map(x=>x.servicos),backgroundColor:'#7AB42B'}]},options:{...base,scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+  $('#mat').innerHTML=cur.materiais.length?`<table><tr><th>Material</th><th>Usos</th><th>Não medido</th></tr>${cur.materiais.map(m=>`<tr><td>${esc(m.nome)}</td><td>${m.usos}</td><td>${m.nao_medido?`<span class="pill p-wip">${m.nao_medido}x</span>`:'—'}</td></tr>`).join('')}</table>`:'<div class="empty">Sem materiais no período</div>';
+  $('#pedT').textContent=`Pedidos de equipamentos / materiais · ${cur.pedidos.length} pendente${cur.pedidos.length===1?'':'s'}`;
+  $('#ped').innerHTML=cur.pedidos.length?`<table><tr><th>Item</th><th>Qtd.</th><th>Para quê</th><th>Prioridade</th><th>Pedido em</th></tr>${cur.pedidos.map(p=>`<tr><td><b>${esc(p.item)}</b></td><td>${esc(p.qtd)}</td><td>${esc(p.para)}</td><td><span class="pill ${p.prioridade==='Urgente'?'p-red':'p-off'}">${p.prioridade}</span></td><td>${br(p.data)}</td></tr>`).join('')}</table><div style="margin-top:10px"><a class="btn sec sm" href="#/pedidos">Ver pedidos</a></div>`:'<div class="empty">Nenhum pedido pendente</div>';
+  $('#fotos').innerHTML=cur.fotos.length?`<div class="strip">${cur.fotos.map(f=>`<div class="th" data-id="${f.id}" style="background-image:url('${photo(f.id)}')"><span class="tg ro">${esc(f.prefixo||'')} · ${f.tag.toLowerCase()}</span></div>`).join('')}</div>`:'<div class="empty">Sem fotos no período</div>';
+  $('#pend').innerHTML=cur.pendentes.length?`<table><tr><th>Data</th><th>Veículo</th><th>Atividade</th><th>Descrição</th><th>Serralheiro</th></tr>${cur.pendentes.map(p=>`<tr><td>${br(p.data)}</td><td>${esc(p.prefixo)}</td><td>${esc(p.tipo)}</td><td>${esc(p.descricao)}</td><td>${esc(p.serralheiro)}</td></tr>`).join('')}</table>`:'<div class="empty">Nada pendente no período</div>';
+}
+
+// ---------- formulário ----------
+function pills(opts,sel){return`<div class="pills">${opts.map(o=>`<span data-v="${o}" class="${o===sel?'on':''}">${o}</span>`).join('')}</div>`}
+function svcHtml(s={}){return`<div class="item svc"><button type="button" class="x" onclick="this.parentNode.remove()" aria-label="Remover">×</button><h4>Serviço</h4>
+ <label>Veículo / caçamba</label>${cb('veic',s.prefixo,'Selecione')}
+ <label>Tipo de atividade</label>${cb('tipo',s.tipo,'Construção, Reparo, Solda…')}
+ <label>Descrição detalhada do serviço</label><textarea class="descricao">${esc(s.descricao)}</textarea>
+ <label>Serralheiro / soldador</label>${cb('func',s.serralheiro,'Selecione')}
+ <label>Fotos do reparo (antes / depois)</label><div class="ph">${(s.fotos||[]).map(f=>thumb(f.id,f.tag)).join('')}${addph()}</div>
+ <label>Situação final</label>${pills(['Concluído','Andamento'],s.situacao==='Andamento'?'Andamento':'Concluído')}</div>`}
+function matHtml(m={}){const nm=!!m.nm;return`<div class="item mat" data-u="${esc(m.unidade||'')}"><button type="button" class="x" onclick="this.parentNode.remove()" aria-label="Remover">×</button>
+ <label style="margin-top:0">Material / peça</label>${cb('mat',m.material,'Digite para buscar')}
+ <div class="r2"><div><label>Qtd. usada</label><div style="position:relative"><input class="qtd" value="${esc(m.qtd)}" ${nm?'disabled placeholder="Não medido"':''} inputmode="decimal"><span class="unit">${esc(m.unidade||'')}</span></div></div><div><label>Destino</label>${cb('para',m.destino,'Veículo / caçamba')}</div></div>
+ <label class="chk"><input type="checkbox" class="nm" ${nm?'checked':''} onchange="const q=$('.qtd',this.closest('.mat'));q.disabled=this.checked;q.placeholder=this.checked?'Não medido':'';if(this.checked)q.value=''">Não dá para medir a quantidade</label></div>`}
+function pedHtml(p={}){return`<div class="item ped" data-id="${p.id||''}"><button type="button" class="x" onclick="this.parentNode.remove()" aria-label="Remover">×</button><h4 style="color:#8a5200">Pedido${p.status==='Atendido'?' (atendido)':''}</h4>
+ <label>Equipamento / material</label>${cb('pitem',p.item,'Digite ou escolha')}
+ <div class="r2" style="grid-template-columns:.7fr 1.3fr"><div><label>Quantidade</label><input class="pq" value="${esc(p.qtd||'1')}"></div><div><label>Para quê</label>${cb('para',p.para,'Ex.: Reparo CAM-101')}</div></div>
+ <label>Prioridade</label>${pills(['Normal','Urgente'],p.prioridade==='Urgente'?'Urgente':'Normal')}
+ <label>Foto / referência (opcional)</label><div class="ph" data-single="1">${p.foto?thumb(p.foto,'Foto'):''}${addph('Adicionar')}</div></div>`}
+async function form(id){
+  editId=id||null;let r={data:iso(new Date()),turno:'Integral',folha:'',encarregado:localStorage.getItem('enc')||'',equipe:'',pendencias:'',services:[{}],materials:[],pedidos:[]};
+  if(id)r=await api('/api/reports/'+id);
+  const team=(r.equipe||'').split(',').map(x=>x.trim()).filter(Boolean),names=[...new Set([...act('funcionarios').map(x=>x.nome),...team])];
+  V.innerHTML=`<h1>${id?'Editar relatório #'+id:'Novo relatório'}</h1><form id="f" class="card" style="max-width:760px" autocomplete="off">
+  <div class="r3"><div><label style="margin-top:0">Data</label><input type="date" id="data" value="${r.data}" required></div>
+  <div><label style="margin-top:0">Turno</label><select id="turno">${['Manhã','Tarde','Noite','Integral'].map(t=>`<option ${t===r.turno?'selected':''}>${t}</option>`).join('')}</select></div>
+  <div><label style="margin-top:0">Nº folha</label><input id="folha" value="${esc(r.folha)}" inputmode="numeric"></div></div>
+  <label>Encarregado / líder de serralharia</label>${cb('func',r.encarregado,'Selecione')}
+  <label>Equipe presente (toque para marcar)</label>${names.length?`<div class="chips" id="team">${names.map(n=>`<span class="${team.includes(n)?'on':''}">${esc(n)}</span>`).join('')}</div>`:'<div class="tip" style="color:var(--mu)">Cadastre os funcionários em Cadastros › Funcionários.</div>'}
+  <div class="stt">1. SERVIÇOS EXECUTADOS</div><div id="svcs">${r.services.map(svcHtml).join('')}</div><button type="button" class="btn sec full" id="addS">+ Serviço</button>
+  <div class="stt" style="margin-top:22px">2. MATERIAIS UTILIZADOS</div><div id="mats">${r.materials.map(matHtml).join('')}</div><button type="button" class="btn sec full" id="addM">+ Material</button>
+  <div class="stt" style="margin-top:22px">3. SOLICITAÇÃO DE EQUIPAMENTOS / MATERIAIS</div><div id="peds">${r.pedidos.map(pedHtml).join('')}</div><button type="button" class="btn sec full" id="addP">+ Pedido</button>
+  <label style="margin-top:22px">Pendências para amanhã / observações de manutenção</label><textarea id="pend" style="min-height:80px">${esc(r.pendencias)}</textarea>
+  <div style="display:flex;gap:8px;margin-top:18px"><button class="btn" style="flex:1" id="save">Salvar relatório</button>${id?'<a class="btn sec" href="#/relatorios">Cancelar</a>':''}</div></form>`;
+  $('#addS').onclick=()=>$('#svcs').insertAdjacentHTML('beforeend',svcHtml());
+  $('#addM').onclick=()=>$('#mats').insertAdjacentHTML('beforeend',matHtml());
+  $('#addP').onclick=()=>$('#peds').insertAdjacentHTML('beforeend',pedHtml());
+  $('#f').onsubmit=async e=>{e.preventDefault();
+    const body={data:$('#data').value,turno:$('#turno').value,folha:$('#folha').value,encarregado:$('.cb input',$('#f')).value,
+     equipe:$$('#team span.on').map(x=>x.textContent).join(', '),pendencias:$('#pend').value,
+     services:$$('.svc').map(x=>{const c=$$('.cb input',x);return{prefixo:c[0].value,tipo:c[1].value,descricao:$('.descricao',x).value,serralheiro:c[2].value,situacao:$('.pills .on',x)?.dataset.v,fotos:$$('.th',x).map(t=>({id:t.dataset.id,tag:t.dataset.tag}))}}),
+     materials:$$('.mat').map(x=>{const c=$$('.cb input',x);return{material:c[0].value,destino:c[1].value,qtd:$('.qtd',x).value,unidade:x.dataset.u,nm:$('.nm',x).checked}}),
+     pedidos:$$('.ped').map(x=>{const c=$$('.cb input',x);return{id:x.dataset.id||undefined,item:c[0].value,para:c[1].value,qtd:$('.pq',x).value,prioridade:$('.pills .on',x)?.dataset.v,foto:$('.th',x)?.dataset.id||''}})};
+    if(!body.services.some(s=>s.prefixo.trim()||s.descricao.trim()||s.tipo.trim())){toast('Adicione ao menos um serviço');return}
+    $('#save').disabled=true;
+    try{await api(editId?'/api/reports/'+editId:'/api/reports',{method:editId?'PUT':'POST',body:JSON.stringify(body)});
+      localStorage.setItem('enc',body.encarregado);toast('Relatório salvo');ref=body.data;grp='day';location.hash='#/painel'}
+    catch(err){toast(err.message);$('#save').disabled=false}};
+}
+
+// ---------- relatórios salvos ----------
+let lf=iso(new Date(Date.now()-30*864e5)),lt=iso(new Date());
+async function lista(){
+  V.innerHTML=`<h1>Relatórios</h1><div class="bar"><input type="date" id="lf" value="${lf}"><span>até</span><input type="date" id="lt" value="${lt}"><button class="btn sec" id="lb">Filtrar</button></div><div class="lcards" id="lc"></div>`;
+  const go=async()=>{lf=$('#lf').value;lt=$('#lt').value;const r=await api(`/api/reports?from=${lf}&to=${lt}`);
+    $('#lc').innerHTML=r.length?r.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">${br(x.data).slice(0,5)} · ${DIAS[fromIso(x.data).getDay()]}</b><span class="pill p-ok">${x.concluidos}/${x.servicos} concluídos</span></div>
+     <div style="font-size:13px;color:var(--mu);margin-top:4px">Turno ${esc(x.turno)} · ${esc(x.encarregado)}${x.fotos?` · ${x.fotos} foto${x.fotos>1?'s':''}`:''}</div>
+     <div style="display:flex;gap:8px;margin-top:12px"><a class="btn sec" style="flex:1" href="#/novo/${x.id}">Editar</a><button class="btn red" style="flex:1" data-del="${x.id}">Excluir</button></div></div>`).join(''):'<div class="card empty" style="grid-column:1/-1">Nenhum relatório no período</div>';
+    $$('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Excluir este relatório e suas fotos?')){await api('/api/reports/'+b.dataset.del,{method:'DELETE'});go()}})};
+  $('#lb').onclick=go;await go();
+}
+
+// ---------- pedidos ----------
+let pf='Pendente';
+async function pedidos(){
+  V.innerHTML=`<h1>Pedidos de equipamentos</h1><div class="chips" id="pfc"></div><div class="lcards" id="pl"></div>`;
+  const go=async()=>{
+    $('#pfc').innerHTML=[['Pendente','Pendentes'],['Atendido','Atendidos'],['','Todos']].map(([v,l])=>`<span data-v="${v}" class="${v===pf?'on':''}">${l}</span>`).join('');
+    $$('#pfc span').forEach(s=>s.onclick=e=>{e.stopPropagation();pf=s.dataset.v;go()});
+    const r=await api('/api/pedidos'+(pf?'?status='+pf:''));
+    $('#pl').innerHTML=r.length?r.map(p=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:16px">${esc(p.item)}</b><span class="pill ${p.status==='Pendente'?'p-wip':'p-ok'}">${p.status}</span></div>
+     <div style="font-size:13px;color:var(--mu);margin-top:6px;line-height:1.5">Qtd. ${esc(p.qtd)}${p.para?' · '+esc(p.para):''}<br>Pedido por ${esc(p.solicitante||'—')} em ${br(p.data)}</div>
+     <div style="margin-top:8px"><span class="pill ${p.prioridade==='Urgente'?'p-red':'p-off'}">${p.prioridade}</span></div>
+     ${p.foto?`<div class="th" data-id="${p.foto}" style="background-image:url('${photo(p.foto)}');margin-top:10px;width:100%;height:120px"></div>`:''}
+     <button class="btn ${p.status==='Pendente'?'':'sec'} full" style="margin-top:12px" data-st="${p.id}|${p.status==='Pendente'?'Atendido':'Pendente'}">${p.status==='Pendente'?'Marcar como atendido':'Reabrir pedido'}</button></div>`).join(''):'<div class="card empty" style="grid-column:1/-1">Nenhum pedido</div>';
+    $$('[data-st]').forEach(b=>b.onclick=async()=>{const[i,s]=b.dataset.st.split('|');await api(`/api/pedidos/${i}/status`,{method:'POST',body:JSON.stringify({status:s})});go()})};
+  await go();
+}
+
+// ---------- cadastros ----------
+const CFG={
+ funcionarios:{t:'Funcionário',n:'Cadastro de funcionários',cols:[['nome','Nome'],['funcao','Função']],f:[['nome','Nome'],['funcao','Função',['Encarregado','Serralheiro','Soldador','Ajudante']]],tip:'Lista de <b>serralheiro / soldador</b>, <b>encarregado</b> e <b>equipe presente</b> no relatório. Quem está inativo some das listas, mas continua nos relatórios antigos.'},
+ materiais:{t:'Peça / material',n:'Cadastro de peças e materiais',cols:[['nome','Nome'],['categoria','Categoria'],['unidade','Unidade']],f:[['nome','Nome'],['categoria','Categoria',['Consumível de solda','Chapa','Perfil','Abrasivo','Pintura','Ferragem','Outro']],['unidade','Unidade de medida',['kg','un','m','m²','L','par']]],tip:'Lista de <b>Material / peça</b> na seção 2 do relatório e nos <b>pedidos</b>. A unidade aparece ao lado da quantidade. Se faltar a peça, dá para cadastrar na hora pelo próprio relatório.'},
+ equipamentos:{t:'Equipamento',n:'Cadastro de equipamentos',cols:[['nome','Nome'],['tipo','Tipo'],['patrimonio','Nº patrimônio'],['situacao','Situação']],f:[['nome','Nome'],['tipo','Tipo',['Elétrica','Solda','Corte','Bancada','Manual','Outro']],['patrimonio','Nº de patrimônio'],['situacao','Situação',['Em uso','Manutenção','Inativo']]],tip:'Lista de <b>Equipamento</b> nos <b>pedidos</b>. Equipamento marcado como <b>Manutenção</b> aparece em destaque no painel.'},
+ veiculos:{t:'Veículo / caçamba',n:'Cadastro de veículos e caçambas',cols:[['prefixo','Prefixo / placa'],['tipo','Tipo'],['modelo','Modelo / capacidade']],f:[['prefixo','Prefixo ou placa'],['tipo','Tipo',['Caminhão','Caçamba']],['modelo','Modelo / capacidade']],tip:'Lista de <b>Veículo / caçamba</b> em cada serviço e no <b>destino</b> dos materiais. No painel, os gráficos de veículos usam esses prefixos.'},
+};
+async function cad(k){
+  const c=CFG[k];if(!c)return location.hash='#/cad/funcionarios';
+  await loadCad();let q='',edit=null;
+  const pillOf=r=>{if(k==='equipamentos'&&r.ativo&&r.situacao)return`<span class="pill ${r.situacao==='Em uso'?'p-ok':r.situacao==='Manutenção'?'p-wip':'p-off'}">${esc(r.situacao)}</span>`;return`<span class="pill ${r.ativo?'p-ok':'p-off'}">${r.ativo?'Ativo':'Inativo'}</span>`};
+  const draw=()=>{
+    const rows=CAD[k].filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));
+    const e=edit||{ativo:1,situacao:'Em uso'};
+    V.innerHTML=`<div class="bar" style="justify-content:space-between"><h1>Cadastros</h1><button class="btn" id="nv">+ Novo ${c.t.toLowerCase()}</button></div>
+    <div class="seg" style="align-self:flex-start;flex-wrap:wrap">${CADN.map(([kk,n])=>`<a href="#/cad/${kk}" class="${kk===k?'on':''}">${n}</a>`).join('')}</div>
+    <div class="cadwrap"><div class="l card"><input id="qs" placeholder="Buscar…" value="${esc(q)}" style="margin-bottom:10px"><div style="overflow-x:auto"><table><tr>${c.cols.map(x=>`<th>${x[1]}</th>`).join('')}${k==='equipamentos'?'':'<th>Situação</th>'}<th></th></tr>
+     ${rows.map(r=>`<tr>${c.cols.map(([f])=>f==='situacao'?`<td>${pillOf(r)}</td>`:`<td>${f===c.cols[0][0]?'<b>'+esc(r[f])+'</b>':esc(r[f])}</td>`).join('')}${k==='equipamentos'?'':`<td>${pillOf(r)}</td>`}<td><a href="#" data-e="${r.id}" style="color:var(--g);font-weight:600;text-decoration:none">Editar</a></td></tr>`).join('')||`<tr><td colspan="6" class="empty">Nada cadastrado ainda</td></tr>`}</table></div></div>
+     <div class="r card"><div class="ct">${edit?'Editar':'Novo'} ${c.t}</div><form id="cf" autocomplete="off">
+      ${c.f.map(([f,l,o])=>`<label>${l}</label>${o?`<select name="${f}"><option value="">Selecione</option>${[...new Set([...o,e[f]].filter(Boolean))].map(x=>`<option ${x===e[f]?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input name="${f}" value="${esc(e[f])}">`}`).join('')}
+      <label class="chk"><input type="checkbox" name="ativo" ${e.ativo?'checked':''}>Ativo (aparece nas listas do relatório)</label>
+      <button class="btn full" style="margin-top:18px">Salvar</button>${edit?'<button type="button" class="btn sec full" id="cc" style="margin-top:8px">Cancelar</button>':''}</form></div></div>
+    <div class="card"><div class="ct">Onde aparece</div><div class="tip">${c.tip}</div></div>`;
+    $('#qs').oninput=e=>{q=e.target.value.toLowerCase();const p=e.target.selectionStart;draw();const i=$('#qs');i.focus();i.setSelectionRange(p,p)};
+    $('#nv').onclick=()=>{edit=null;draw();$('#cf input[name]').focus()};
+    $$('[data-e]').forEach(a=>a.onclick=ev=>{ev.preventDefault();edit=CAD[k].find(r=>r.id==a.dataset.e);draw();window.scrollTo(0,0)});
+    if($('#cc'))$('#cc').onclick=()=>{edit=null;draw()};
+    $('#cf').onsubmit=async ev=>{ev.preventDefault();const fd=new FormData(ev.target),body={ativo:fd.get('ativo')?1:0};c.f.forEach(([f])=>body[f]=fd.get(f)||'');
+      try{await api(`/api/cad/${k}${edit?'/'+edit.id:''}`,{method:edit?'PUT':'POST',body:JSON.stringify(body)});edit=null;await loadCad();toast('Salvo');draw()}catch(err){toast(err.message)}};
+  };
+  draw();
+}
+
+(async()=>{try{await loadCad()}catch(e){}route()})();
+</script></body></html>
