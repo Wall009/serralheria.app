@@ -6,7 +6,8 @@ const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
 const PIN = process.env.APP_PIN || '';                 // vazio = sem senha
-const WEBHOOK = process.env.WEBHOOK_PEDIDOS_URL || ''; // opcional: avisa (n8n etc.) a cada pedido novo
+const WEBHOOK = process.env.WEBHOOK_PEDIDOS_URL || ''; // opcional: avisa (n8n) quando um relatório salvo traz pedidos novos
+const PUBLIC_URL = (process.env.PUBLIC_URL || '').replace(/\/$/, ''); // ex.: https://serralharia.seudominio.com.br (vai no aviso)
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const PHOTO_DIR = path.join(DATA_DIR, 'photos');
 fs.mkdirSync(PHOTO_DIR, { recursive: true });
@@ -88,7 +89,7 @@ app.put('/api/cad/:t/:id', wrap(req => {
 // ---------- relatórios ----------
 function savePedidos(reportId, b) {
   const sol = s(b.encarregado);
-  const keep = [];
+  const keep = [], novos = [];
   for (const p of (b.pedidos || []).filter(x => s(x.item))) {
     if (p.id) {
       db.prepare('UPDATE pedidos SET item=?,qtd=?,para=?,prioridade=?,foto=? WHERE id=? AND report_id=?').run(s(p.item), s(p.qtd), s(p.para), p.prioridade === 'Urgente' ? 'Urgente' : 'Normal', s(p.foto), Number(p.id), reportId);
@@ -96,17 +97,26 @@ function savePedidos(reportId, b) {
     } else {
       const id = Number(db.prepare('INSERT INTO pedidos(report_id,item,qtd,para,prioridade,foto,solicitante,data) VALUES(?,?,?,?,?,?,?,?)').run(reportId, s(p.item), s(p.qtd), s(p.para), p.prioridade === 'Urgente' ? 'Urgente' : 'Normal', s(p.foto), sol, b.data).lastInsertRowid);
       keep.push(id);
-      if (WEBHOOK) fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ evento: 'pedido_novo', id, item: s(p.item), qtd: s(p.qtd), para: s(p.para), prioridade: p.prioridade, solicitante: sol, data: b.data }) }).catch(() => {});
+      novos.push({ id, item: s(p.item), qtd: s(p.qtd), para: s(p.para), prioridade: p.prioridade === 'Urgente' ? 'Urgente' : 'Normal' });
     }
   }
   // pedidos retirados do relatório (só os ainda pendentes)
   const old = db.prepare("SELECT id FROM pedidos WHERE report_id=? AND status='Pendente'").all(reportId).map(x => x.id);
   for (const id of old) if (!keep.includes(id)) db.prepare('DELETE FROM pedidos WHERE id=?').run(id);
+  return novos;
+}
+// Um único aviso por relatório salvo, com todos os pedidos novos (só depois de gravar com sucesso)
+function avisarPedidos(reportId, b, novos) {
+  if (!WEBHOOK || !novos.length) return;
+  fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
+    body: JSON.stringify({ evento: 'pedidos_novos', relatorio_id: reportId, solicitante: s(b.encarregado), data: b.data, pedidos: novos, link: PUBLIC_URL ? PUBLIC_URL + '/#/pedidos' : '' }) })
+    .catch(e => console.error('Webhook de pedidos falhou:', e.message));
 }
 function saveReport(id, b) {
   if (!isDate(b.data)) throw new Error('Data inválida');
   const services = (b.services || []).filter(x => s(x.prefixo) || s(x.descricao) || s(x.tipo));
   const materials = (b.materials || []).filter(x => s(x.material));
+  let novos = [];
   db.exec('BEGIN');
   try {
     if (id) {
@@ -120,9 +130,10 @@ function saveReport(id, b) {
     for (const x of services) si.run(id, s(x.prefixo).toUpperCase(), s(x.tipo), s(x.descricao), s(x.serralheiro), x.situacao === 'Andamento' ? 'Andamento' : 'Concluído', JSON.stringify((x.fotos || []).filter(f => /^[a-f0-9-]{36}$/i.test(f.id)).map(f => ({ id: f.id, tag: f.tag === 'Depois' ? 'Depois' : 'Antes' }))));
     const mi = db.prepare('INSERT INTO materials(report_id,material,qtd,unidade,nm,destino,repor) VALUES(?,?,?,?,?,?,?)');
     for (const x of materials) mi.run(id, s(x.material), x.nm ? '' : s(x.qtd), s(x.unidade), x.nm ? 1 : 0, s(x.destino).toUpperCase(), x.repor ? 1 : 0);
-    savePedidos(id, b);
+    novos = savePedidos(id, b);
     db.exec('COMMIT');
   } catch (e) { db.exec('ROLLBACK'); throw e; }
+  avisarPedidos(id, b, novos);
   return id;
 }
 app.post('/api/reports', wrap(req => ({ id: saveReport(null, req.body) })));
